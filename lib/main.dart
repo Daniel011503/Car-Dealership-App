@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'models/car.dart';
 import 'services/api_service.dart';
 import 'screens/car_detail.dart';
+import 'screens/analytics_screen.dart';
+import 'screens/car_comparison_screen.dart';
 import 'providers/car_provider.dart';
 import 'providers/theme_provider.dart';
 import 'app_initializer.dart';
@@ -61,6 +63,7 @@ class _CarListScreenState extends State<CarListScreen> {
     return Consumer2<CarProvider, ThemeProvider>(
       builder: (context, carProvider, themeProvider, child) {
         return Scaffold(
+          drawer: _buildDrawer(context, carProvider),
           appBar: AppBar(
             backgroundColor: Theme.of(context).colorScheme.inversePrimary,
             title: const Text('Dealer Inventory'),
@@ -497,6 +500,189 @@ class _CarListScreenState extends State<CarListScreen> {
     if (result == true) {
       context.read<CarProvider>().loadCars();
     }
+  }
+
+  Widget _buildDrawer(BuildContext context, CarProvider carProvider) {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Theme.of(context).primaryColor,
+                  Theme.of(context).primaryColor.withOpacity(0.7),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.directions_car,
+                  size: 48,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Dealer Inventory',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${carProvider.cars.length} vehicles in stock',
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text('Home'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.analytics),
+            title: const Text('Analytics Dashboard'),
+            subtitle: const Text('View business insights'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AnalyticsScreen(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.compare),
+            title: const Text('Compare Vehicles'),
+            subtitle: const Text('Side-by-side comparison'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CarComparisonScreen(cars: carProvider.cars),
+                ),
+              );
+            },
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.favorite),
+            title: const Text('Favorites'),
+            subtitle: Text('${carProvider.favoriteIds.length} items'),
+            onTap: () {
+              Navigator.pop(context);
+              _showFavoritesDialog(carProvider);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings),
+            title: const Text('Settings'),
+            onTap: () {
+              Navigator.pop(context);
+              _showSettingsDialog();
+            },
+          ),
+          const Divider(),
+          ListTile(
+            leading: Icon(
+              Icons.info_outline,
+              color: Theme.of(context).primaryColor,
+            ),
+            title: const Text('About'),
+            subtitle: const Text('Version 1.0.0'),
+            onTap: () {
+              Navigator.pop(context);
+              _showAboutDialog();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSettingsDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Settings'),
+        content: const Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(Icons.palette),
+              title: Text('Theme'),
+              subtitle: Text('Use the toggle in the app bar'),
+            ),
+            ListTile(
+              leading: Icon(Icons.cloud),
+              title: Text('API Status'),
+              subtitle: Text('Shown in the app bar'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAboutDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('About Dealer Inventory'),
+        content: const Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Professional Flutter Demo App',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text('Features:'),
+            Text('• Full CRUD operations'),
+            Text('• REST API integration'),
+            Text('• Advanced analytics'),
+            Text('• Vehicle comparison'),
+            Text('• Dark/Light themes'),
+            Text('• State management with Provider'),
+            SizedBox(height: 8),
+            Text(
+              'Built for interview demonstration',
+              style: TextStyle(fontStyle: FontStyle.italic),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override

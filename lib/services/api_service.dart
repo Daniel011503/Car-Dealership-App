@@ -80,6 +80,12 @@ class ApiService {
       name: carBrands[index],
       price: carPrices[index].toDouble(),
       imageUrl: carImages[index % carImages.length],
+      brand: carBrands[index].split(' ')[0], // Extract brand from name
+      year: (2020 + (index % 5)).toInt(), // Generate years 2020-2024
+      model: carBrands[index].split(' ').skip(1).join(' '), // Extract model from name
+      type: ['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Truck'][index % 5],
+      mileage: (10000 + (index * 5000)).toInt(),
+      color: ['Black', 'White', 'Silver', 'Red', 'Blue'][index % 5],
     );
   }
 
@@ -107,6 +113,12 @@ class ApiService {
           name: car.name,
           imageUrl: car.imageUrl,
           price: car.price,
+          brand: car.brand,
+          year: car.year,
+          model: car.model,
+          type: car.type,
+          mileage: car.mileage,
+          color: car.color,
         );
         _carsCache.add(newCar);
         return newCar;
@@ -122,6 +134,12 @@ class ApiService {
         name: car.name,
         imageUrl: car.imageUrl,
         price: car.price,
+        brand: car.brand,
+        year: car.year,
+        model: car.model,
+        type: car.type,
+        mileage: car.mileage,
+        color: car.color,
       );
       _carsCache.add(newCar);
       return newCar;
@@ -191,36 +209,72 @@ class ApiService {
         name: 'Toyota Camry',
         imageUrl: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg',
         price: 25000,
+        brand: 'Toyota',
+        year: 2023,
+        model: 'Camry',
+        type: 'Sedan',
+        mileage: 15000,
+        color: 'Silver',
       ),
       Car(
         id: '2',
         name: 'Honda Accord',
         imageUrl: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg',
         price: 23000,
+        brand: 'Honda',
+        year: 2022,
+        model: 'Accord',
+        type: 'Sedan',
+        mileage: 25000,
+        color: 'White',
       ),
       Car(
         id: '3',
         name: 'BMW 3 Series',
         imageUrl: 'https://images.pexels.com/photos/119435/pexels-photo-119435.jpeg',
         price: 45000,
+        brand: 'BMW',
+        year: 2024,
+        model: '3 Series',
+        type: 'Sedan',
+        mileage: 8000,
+        color: 'Black',
       ),
       Car(
         id: '4',
         name: 'Mercedes C-Class',
         imageUrl: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg',
         price: 50000,
+        brand: 'Mercedes',
+        year: 2024,
+        model: 'C-Class',
+        type: 'Sedan',
+        mileage: 5000,
+        color: 'Blue',
       ),
       Car(
         id: '5',
         name: 'Audi A4',
         imageUrl: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg',
         price: 42000,
+        brand: 'Audi',
+        year: 2023,
+        model: 'A4',
+        type: 'Sedan',
+        mileage: 12000,
+        color: 'Red',
       ),
       Car(
         id: '6',
         name: 'Ford Mustang',
         imageUrl: 'https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg',
         price: 35000,
+        brand: 'Ford',
+        year: 2022,
+        model: 'Mustang',
+        type: 'Coupe',
+        mileage: 18000,
+        color: 'Yellow',
       ),
     ];
   }

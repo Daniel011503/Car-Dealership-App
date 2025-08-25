@@ -117,6 +117,12 @@ class _CarDetailScreenState extends State<CarDetailScreen> {
         name: _nameController.text,
         imageUrl: _imageUrlController.text,
         price: double.parse(_priceController.text),
+        brand: isEditing ? widget.car!.brand : _nameController.text.split(' ')[0],
+        year: isEditing ? widget.car!.year : DateTime.now().year,
+        model: isEditing ? widget.car!.model : _nameController.text.split(' ').skip(1).join(' '),
+        type: isEditing ? widget.car!.type : 'Sedan',
+        mileage: isEditing ? widget.car!.mileage : 0,
+        color: isEditing ? widget.car!.color : 'Black',
       );
 
       try {
